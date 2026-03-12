@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+  <title>Săn xu ế 😋</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+        .snow-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #aaaaaa; 
+            font-size: 10px;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) translateX(20px);
+                opacity: 0;
+            }
+        }
+        /* Zalo Groups Section */
+    .zalo-groups {
+      margin: 30px auto;
+      padding: 30px;
+      max-width: 500px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 248, 255, 0.95) 100%);
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 104, 255, 0.1), 0 5px 15px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .zalo-groups h3 {
+      color: #2c3e50;
+      margin-bottom: 25px;
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .group-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 15px 0;
+      box-shadow: 0 8px 25px rgba(0, 104, 255, 0.08), 0 3px 10px rgba(0, 0, 0, 0.06);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(0, 104, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .group-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 104, 255, 0.1), transparent);
+      transition: left 0.5s;
+    }
+
+    .group-card:hover::before {
+      left: 100%;
+    }
+
+    .group-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 104, 255, 0.15), 0 10px 25px rgba(0, 0, 0, 0.1);
+      border-color: rgba(0, 104, 255, 0.3);
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .group-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .group-card:hover .group-icon {
+      transform: rotate(360deg) scale(1.1);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .group-info {
+      flex: 1;
+    }
+
+    .group-info h4 {
+      margin: 0 0 5px 0;
+      color: #2c3e50;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .group-info p {
+      margin: 0;
+      color: #718096;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+    }
+
+    .group-info p::before {
+      content: '👥';
+      margin-right: 5px;
+    }
+
+    .join-button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .join-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+      transition: left 0.3s ease;
+      z-index: 0;
+    }
+
+    .join-button:hover::before {
+      left: 0;
+    }
+
+    .join-button span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .join-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+    }
+
+    .join-button:active {
+      transform: translateY(0);
+    }
+
+    /* Add sparkle animation */
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    .group-card::after {
+      content: '✨';
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 12px;
+      animation: sparkle 2s infinite;
+      opacity: 0;
+    }
+
+    .group-card:hover::after {
+      animation: sparkle 1s infinite;
+    }
+    </style>
+</head>
+<body style="background: url('/img/tetgif.gif') top left no-repeat, url('/img/tet.png') top right no-repeat;background-size: 30%, 50%;">
+<div class="snow-container"></div>
+<div class="shareArticle">
+  <div class="shareSocial">
+    <h3 class="socialTitle">Tham gia nhóm:</h3>
+    <ul class="socialList">
+      <li><a href="https://www.facebook.com/groups/180249687420161" target="_blank"><i class="fa fa-facebook" style=" top: 27px; left: 25px; "></i></a></li>
+<!--       <li><a href=""><i class="fa fa-telegram"></i></a></li> -->
+      <li><a href="https://zalo.me/g/pmxbhu210"><img src="../img/zalo.png" style="height: 37px;"></a></li>
+      <li><a href="https://t.me/shopeelivexucoin"><i class="fa fa-telegram"></i></a></li>
+    </ul>
+  </div>
+</div>
+<a href="/" class="button" style="
+    padding: 8px 16px;
+    background-color: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;">👈 vòng quay</a>
+<a href="/tui" class="button" style="  padding: 8px 16px;
+  background-color: #4CAF50;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;">Túi quà 👉</a><br><br>
+<!-- <a href="/video" class="button" style="
+  padding: 8px 16px;
+  background-color: #ee4d2d;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+  ">🛒video</a> -->
+  <h1>Săn xu ế 😋</h1>
+  
+  <h5>Tham gia nhóm ZALO bên dưới để nhận thông báo các live có xu ế!</h5>
+  
+  <a style="
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #e2a90d;
+">👇 vào nhóm 👇</a>
+  <!-- Zalo Groups Selection -->
+  <div class="zalo-groups">
+    <h3>Vào 1 trong các nhóm bên dưới:</h3>
+
+    <div class="group-card">
+      <div class="group-header">
+        <div class="group-icon">Z12</div>
+        <div class="group-info">
+          <h4>Nhóm Xu Ế 12 🔥</h4>
+          <p>56 thành viên (nhóm mới)</p>
+        </div>
+      </div>
+      <button class="join-button" onclick="joinZaloGroup('group12')">
+        <span>Tham gia cộng đồng</span>
+      </button>
+    </div>
+    
+    <div class="group-card">
+      <div class="group-header">
+        <div class="group-icon">Z1</div>
+        <div class="group-info">
+          <h4>Nhóm Xu Ế 1 🔥</h4>
+          <p>999 thành viên</p>
+        </div>
+      </div>
+      <button class="join-button" onclick="joinZaloGroup('group1')">
+        <span>Tham gia cộng đồng</span>
+      </button>
+    </div>
+
+    <div class="group-card">
+      <div class="group-header">
+        <div class="group-icon">Z2</div>
+        <div class="group-info">
+          <h4>Nhóm Xu Ế 2 🔥</h4>
+          <p>998 thành viên</p>
+        </div>
+      </div>
+      <button class="join-button" onclick="joinZaloGroup('group2')">
+        <span>Tham gia cộng đồng</span>
+      </button>
+    </div>
+
+    <div class="group-card">
+      <div class="group-header">
+        <div class="group-icon">Z3</div>
+        <div class="group-info">
+          <h4>Nhóm Xu Ế 3 🔥</h4>
+          <p>998 thành viên</p>
+        </div>
+      </div>
+      <button class="join-button" onclick="joinZaloGroup('group3')">
+        <span>Tham gia cộng đồng</span>
+      </button>
+    </div>
+
+    <div class="group-card">
+      <div class="group-header">
+        <div class="group-icon">Z4</div>
+        <div class="group-info">
+          <h4>Nhóm Xu Ế 4 🔥</h4>
+          <p>999 thành viên</p>
+        </div>
+      </div>
+      <button class="join-button" onclick="joinZaloGroup('group4')">
+        <span>Tham gia cộng đồng</span>
+      </button>
+    </div>
+
+    <div class="group-card">
+      <div class="group-header">
+        <div class="group-icon">Z5</div>
+        <div class="group-info">
+          <h4>Nhóm Xu Ế 5 🔥</h4>
+          <p>998 thành viên</p>
+        </div>
+      </div>
+      <button class="join-button" onclick="joinZaloGroup('group5')">
+        <span>Tham gia cộng đồng</span>
+      </button>
+    </div>
+
+    <div class="group-card">
+      <div class="group-header">
+        <div class="group-icon">Z6</div>
+        <div class="group-info">
+          <h4>Nhóm Xu Ế 6 🔥</h4>
+          <p>999 thành viên</p>
+        </div>
+      </div>
+      <button class="join-button" onclick="joinZaloGroup('group6')">
+        <span>Tham gia cộng đồng</span>
+      </button>
+    </div>
+
+    <div class="group-card">
+      <div class="group-header">
+        <div class="group-icon">Z7</div>
+        <div class="group-info">
+          <h4>Nhóm Xu Ế 7 🔥</h4>
+          <p>999 thành viên</p>
+        </div>
+      </div>
+      <button class="join-button" onclick="joinZaloGroup('group7')">
+        <span>Tham gia cộng đồng</span>
+      </button>
+    </div>
+
+    <div class="group-card">
+      <div class="group-header">
+        <div class="group-icon">Z8</div>
+        <div class="group-info">
+          <h4>Nhóm Xu Ế 8 🔥</h4>
+          <p>999 thành viên</p>
+        </div>
+      </div>
+      <button class="join-button" onclick="joinZaloGroup('group8')">
+        <span>Tham gia cộng đồng</span>
+      </button>
+    </div>
+
+      <div class="group-card">
+      <div class="group-header">
+        <div class="group-icon">Z9</div>
+        <div class="group-info">
+          <h4>Nhóm Xu Ế 9 🔥</h4>
+          <p>998 thành viên</p>
+        </div>
+      </div>
+      <button class="join-button" onclick="joinZaloGroup('group9')">
+        <span>Tham gia cộng đồng</span>
+      </button>
+    </div>
+
+    <div class="group-card">
+      <div class="group-header">
+        <div class="group-icon">Z10</div>
+        <div class="group-info">
+          <h4>Nhóm Xu Ế 10 🔥</h4>
+          <p>995 thành viên</p>
+        </div>
+      </div>
+      <button class="join-button" onclick="joinZaloGroup('group10')">
+        <span>Tham gia cộng đồng</span>
+      </button>
+    </div>
+
+    <div class="group-card">
+      <div class="group-header">
+        <div class="group-icon">Z11</div>
+        <div class="group-info">
+          <h4>Nhóm Xu Ế 11 🔥</h4>
+          <p>999 thành viên</p>
+        </div>
+      </div>
+      <button class="join-button" onclick="joinZaloGroup('group11')">
+        <span>Tham gia cộng đồng</span>
+      </button>
+    </div>
+    
+  </div>
+      <script>
+        // Zalo group links (replace with actual links)
+        const zaloGroups = {
+          group1: 'https://zalo.me/g/hkzxgr743',
+          group2: 'https://zalo.me/g/mjcdta210',
+          group3: 'https://zalo.me/g/ifwmmn944',
+          group4: 'https://zalo.me/g/ipztqe451',
+          group5: 'https://zalo.me/g/ktanmv365',
+          group6: 'https://zalo.me/g/dbwwnp254',
+          group7: 'https://zalo.me/g/xtnids646',
+          group8: 'https://zalo.me/g/yqgxzp600',
+          group9: 'https://zalo.me/g/wexnvh164',
+          group10: 'https://zalo.me/g/xaobtn449',
+          group11: 'https://zalo.me/g/piibpw191',
+          group12: 'https://zalo.me/g/pmxbhu210'
+        };
+    
+        function joinZaloGroup(groupId) {
+            if (zaloGroups[groupId]) {
+              window.open(zaloGroups[groupId], '_blank');
+            } else {
+              alert('Đang cập nhật link nhóm!');
+            }
+        }
+        const snowContainer = document.querySelector('.snow-container');
+        const snowflakes = 10; 
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.textContent = '🌸';
+            snowflake.style.left = Math.random() * window.innerWidth + 'px';
+            snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
+            snowflake.style.fontSize = Math.random() * 20 + 10 + 'px';
+            snowflake.style.opacity = Math.random();
+            snowContainer.appendChild(snowflake);
+            setTimeout(() => {
+                snowflake.remove();
+            }, 5000);
+        }
+        setInterval(createSnowflake, 500);
+    </script>
+
+</body></html>
